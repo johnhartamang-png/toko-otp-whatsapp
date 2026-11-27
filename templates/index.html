@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Nomor OTP WhatsApp</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .header-box {
+      background: linear-gradient(135deg, #065f46, #0f172a);
+      border: 1px solid #10b981;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .tab-btn.active {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #22c55e;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .guide-step {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .step-num {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .promo-banner {
+      background: #064e3b;
+      border: 1px solid #10b981;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .pending-qris-bar {
+      background: #451a03;
+      border: 1px solid #d97706;
+      color: #fef3c7;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nominal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+    .nominal-btn {
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: bold;
+      margin: 0;
+    }
+    .nominal-btn.selected {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #fff;
+    }
+    .nominal-btn small {
+      display: block;
+      font-size: 12px;
+      color: #4ade80;
+      margin-top: 4px;
+    }
+    .nominal-btn.selected small {
+      color: #dcfce7;
+    }
+    .checkout-card {
+      background: #0f172a;
+      border: 2px solid #22c55e;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-box {
+      background: #1e293b;
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .alert-empty {
+      background: #172554;
+      border: 1px solid #3b82f6;
+      color: #dbeafe;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .badge-wa {
+      background: #16a34a;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .badge-server {
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .badge-pending {
+      background: #d97706;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .badge-done {
+      background: #16a34a;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .badge-cancel {
+      background: #dc2626;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    input, select, button {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      margin-right: 6px;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    input, select {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    button {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { opacity: 0.92; }
+    .btn-green { background: #16a34a; }
+    .btn-red { background: #dc2626; }
+    .btn-gray { background: #475569; }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .quick-apps {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .app-chip {
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .app-chip.selected {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #fff;
+      font-weight: bold;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #334155;
+      padding: 10px;
+      text-align: left;
+    }
+    th { background: #0f172a; }
+    #statusMsg {
+      color: #4ade80;
+      font-weight: bold;
+      min-height: 22px;
+      margin-bottom: 10px;
+    }
+    .steps {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .step-pill {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .faq-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .form-field {
+      margin-bottom: 10px;
+    }
+    .form-field input {
+      width: 100%;
+      max-width: 420px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-box">
+      <div>
+        <h1>Layanan Nomor OTP WhatsApp</h1>
+        <div class="steps">
+          <span class="step-pill">1. Akun &amp; Top Up QRIS</span>
+          <span class="step-pill">2. Pilih Nomor WA</span>
+          <span class="step-pill">3. OTP Dikirim</span>
+        </div>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-size: 13px; color: #cbd5e1;">
+          Akun: <strong id="headerUserName">Demo Pembeli</strong> (<span id="headerUserEmail">demo@example.com</span>)
+        </div>
+        <div id="headerBalance" style="font-size: 22px; font-weight: bold; color: #4ade80;">Rp 0</div>
+        <button type="button" class="btn-gray" style="padding: 5px 10px; font-size: 12px;" onclick="openTutorialModal('steps')">Tutorial &amp; S&amp;K</button>
+        <button id="logoutBtn" type="button" class="btn-red" style="padding: 5px 10px; font-size: 12px; display: none;" onclick="logoutAccount()">Keluar</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button id="tabBtn-akun" class="tab-btn" onclick="switchTab('akun')">Daftar / Masuk Akun</button>
+      <button id="tabBtn-topup" class="tab-btn active" onclick="switchTab('topup')">Top Up Saldo</button>
+      <button id="tabBtn-beli" class="tab-btn" onclick="switchTab('beli')">Beli Nomor</button>
+      <button id="tabBtn-riwayat" class="tab-btn" onclick="switchTab('riwayat')">Riwayat Order</button>
+      <button id="tabBtn-bantuan" class="tab-btn" onclick="switchTab('bantuan')">Bantuan</button>
+      <button id="tabBtn-admin" class="tab-btn" onclick="switchTab('admin')">Admin Stok</button>
+    </div>
+
+    <p id="statusMsg"></p>
+
+    <div id="section-akun" style="display: none;">
+      <div class="card">
+        <div class="toolbar">
+          <button id="authModeRegister" type="button" class="btn-green" onclick="setAuthMode('register')">+ Daftar Akun Baru</button>
+          <button id="authModeLogin" type="button" class="btn-gray" onclick="setAuthMode('login')">Masuk Akun</button>
+        </div>
+
+        <div id="registerForm">
+          <h2>Daftar Akun Baru</h2>
+          <div class="form-field">
+            <label for="regName">Nama Lengkap</label>
+            <input id="regName" type="text" placeholder="Masukkan nama lengkap" />
+          </div>
+          <div class="form-field">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" type="email" placeholder="nama@email.com" />
+          </div>
+          <div class="form-field">
+            <label for="regPass">Password (min. 8 karakter)</label>
+            <input id="regPass" type="password" placeholder="Minimal 8 karakter" />
+          </div>
+          <div class="form-field">
+            <label for="regPassConfirm">Ulangi Password</label>
+            <input id="regPassConfirm" type="password" placeholder="Ulangi password" />
+          </div>
+          <div class="form-field">
+            <label style="font-size: 13px; color: #cbd5e1;">
+              <input id="regAgree" type="checkbox" style="width: auto; margin-right: 6px;" />
+              Saya menyetujui <a href="#" onclick="openTutorialModal('terms'); return false;" style="color: #4ade80;">Syarat &amp; Ketentuan</a> layanan.
+            </label>
+          </div>
+          <button type="button" class="btn-green" onclick="registerAccount()">Daftar Sekarang</button>
+        </div>
+
+        <div id="loginForm" style="display: none;">
+          <h2>Masuk ke Akun Anda</h2>
+          <div class="form-field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="nama@email.com" />
+          </div>
+          <div class="form-field">
+            <label for="loginPass">Password</label>
+            <input id="loginPass" type="password" placeholder="Masukkan password" />
+          </div>
+          <button type="button" class="btn-green" onclick="loginAccount()">Masuk Sekarang</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="section-topup">
+      <div id="pendingQrisBar" class="pending-qris-bar">
+        <div>
+          <strong>Pembayaran QRIS Menunggu:</strong> <span id="pendingQrisText">-</span>
+        </div>
+        <div>
+          <button class="btn-green" onclick="reopenQrisModal()">Lihat QRIS Aktif</button>
+          <button class="btn-red" onclick="cancelActiveTopup()">Batalkan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Top Up Saldo via QRIS</h2>
+        <div class="promo-banner">
+          <span><strong>Bonus Event Top Up:</strong> Rp 100rb (+5%), Rp 300rb (+10%), Rp 500rb (+15%), Rp 1jt (+20%)</span>
+          <span>Sisa waktu promo: <strong id="promoCountdown">05:58:46</strong></span>
+        </div>
+
+        <label><strong>Pilih Nominal:</strong></label>
+        <div class="nominal-grid" id="nominalGrid">
+          <button type="button" class="nominal-btn selected" data-amount="20000" onclick="pickNominal(20000, this)">Rp 20.000<small>Min. Top Up</small></button>
+          <button type="button" class="nominal-btn" data-amount="50000" onclick="pickNominal(50000, this)">Rp 50.000<small>Instan</small></button>
+          <button type="button" class="nominal-btn" data-amount="100000" onclick="pickNominal(100000, this)">Rp 100.000<small>Bonus 5%</small></button>
+          <button type="button" class="nominal-btn" data-amount="300000" onclick="pickNominal(300000, this)">Rp 300.000<small>Bonus 10%</small></button>
+          <button type="button" class="nominal-btn" data-amount="500000" onclick="pickNominal(500000, this)">Rp 500.000<small>Bonus 15%</small></button>
+          <button type="button" class="nominal-btn" data-amount="1000000" onclick="pickNominal(1000000, this)">Rp 1.000.000<small>Bonus 20%</small></button>
+        </div>
+
+        <div>
+          <label for="customNominal">Atau nominal lain (min. Rp 20.000):</label><br />
+          <input id="customNominal" type="number" min="20000" step="1000" placeholder="Masukkan nominal lain..." oninput="onCustomNominal()" style="width: 100%; max-width: 320px;" />
+        </div>
+
+        <div style="margin-top: 14px; padding: 12px; border-radius: 10px; background: #0f172a; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <strong>Metode Pembayaran: QRIS</strong>
+            <div style="font-size: 13px; color: #94a3b8;">GoPay · ShopeePay · OVO · DANA · m-banking</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 13px; color: #94a3b8;">Total Bayar</div>
+            <strong id="topupSummaryTotal" style="font-size: 20px; color: #4ade80;">Rp 20.000</strong>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <button class="btn-green" style="width: 100%; padding: 12px;" onclick="startTopupQris()">Lanjutkan Pembayaran QRIS</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Riwayat Top Up</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nominal</th>
+                <th>Total Bayar QRIS</th>
+                <th>Bonus</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="topupsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="section-beli" style="display: none;">
+      <div class="card">
+        <h2>Cara Beli Nomor WA (4 Langkah)</h2>
+        <div class="guide-grid">
+          <div class="guide-step">
+            <span class="step-num">1</span>
+            <div><strong>Daftar &amp; Top Up Saldo</strong></div>
+            <small style="color: #cbd5e1;">Buat akun lalu top up saldo via QRIS sebelum membeli nomor.</small>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">2</span>
+            <div><strong>Pilih Negara &amp; Beli Nomor WA</strong></div>
+            <small style="color: #cbd5e1;">Pilih layanan WhatsApp, negara, dan server pada tabel di bawah.</small>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">3</span>
+            <div><strong>Masukkan Nomor ke WhatsApp</strong></div>
+            <small style="color: #cbd5e1;">Gunakan nomor pada aplikasi WhatsApp / WA Business lalu minta OTP.</small>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">4</span>
+            <div><strong>Salin Kode OTP</strong></div>
+            <small style="color: #cbd5e1;">Ambil dan salin kode OTP dari Riwayat Order setelah dikirim.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>1. Pilih Nomor Tersedia</h2>
+
+        <div class="quick-apps" id="quickApps">
+          <button type="button" class="app-chip selected" onclick="selectApp('ALL', this)">Semua Layanan</button>
+          <button type="button" class="app-chip" onclick="selectApp('WhatsApp', this)">WhatsApp</button>
+          <button type="button" class="app-chip" onclick="selectApp('Telegram', this)">Telegram</button>
+          <button type="button" class="app-chip" onclick="selectApp('Instagram', this)">Instagram</button>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" type="text" placeholder="Cari nomor atau layanan..." oninput="applyFilter()" />
+
+          <select id="filterCountry" onchange="applyFilter()">
+            <option value="ALL">Semua Negara</option>
+            <option value="Indonesia">Indonesia (+62)</option>
+            <option value="Malaysia">Malaysia (+60)</option>
+            <option value="USA">USA (+1)</option>
+          </select>
+
+          <select id="filterServer" onchange="applyFilter()">
+            <option value="ALL">Semua Server</option>
+            <option value="Server Reguler">Server Reguler</option>
+            <option value="Server Standar">Server Standar</option>
+          </select>
+
+          <button type="button" class="btn-gray" onclick="refreshAll()">Refresh Stok</button>
+        </div>
+
+        <div id="emptyStockAlert" class="alert-empty" style="display: none;">
+          Nomor untuk filter yang dipilih sedang tidak tersedia sementara. Coba ganti negara/server atau klik <strong>Refresh Stok</strong>.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Layanan</th>
+                <th>Server</th>
+                <th>Negara</th>
+                <th>Nomor</th>
+                <th>Harga</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="stockBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="checkoutBox" class="checkout-card">
+        <h2>2. Konfirmasi Pembelian Nomor</h2>
+        <p>Layanan: <span class="badge-wa" id="payService">-</span> | Server: <span class="badge-server" id="payServer">-</span></p>
+        <p>Negara: <strong id="payCountry">-</strong></p>
+        <p>Nomor: <strong id="payPhone" style="font-size: 16px;">-</strong></p>
+        <p>Harga Dipotong dari Saldo: <strong id="payPrice" style="color: #4ade80; font-size: 20px;">Rp 0</strong></p>
+        <input id="payerNote" type="text" placeholder="Catatan order (opsional)" style="width: 100%; max-width: 340px;" />
+        <div style="margin-top: 12px;">
+          <button class="btn-green" onclick="confirmBuyNumber()">Bayar &amp; Pesan Nomor</button>
+          <button class="btn-gray" onclick="closeCheckout()">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="section-riwayat" style="display: none;">
+      <div class="card">
+        <h2>Riwayat Order &amp; Pengiriman Kode OTP</h2>
+        <div class="toolbar">
+          <label for="filterOrderStatus">Status:</label>
+          <select id="filterOrderStatus" onchange="renderOrders(allOrders)">
+            <option value="ALL">Semua Status</option>
+            <option value="MENUNGGU_OTP">Menunggu OTP</option>
+            <option value="TERKIRIM">OTP Terkirim</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Layanan</th>
+                <th>Server</th>
+                <th>Negara</th>
+                <th>Nomor</th>
+                <th>Harga</th>
+                <th>Catatan</th>
+                <th>Status</th>
+                <th>Kode OTP</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="section-bantuan" style="display: none;">
+      <div class="card">
+        <h2>Pusat Bantuan</h2>
+        <div class="quick-apps">
+          <button type="button" class="app-chip" onclick="showFaq('topup')">Cara Top Up QRIS</button>
+          <button type="button" class="app-chip" onclick="showFaq('stok')">Stok Kosong</button>
+          <button type="button" class="app-chip" onclick="showFaq('otp')">OTP Belum Masuk</button>
+        </div>
+        <div id="faqAnswer" class="faq-box">
+          <strong>Cara Top Up QRIS:</strong> Pilih nominal top-up, klik <em>Lanjutkan Pembayaran QRIS</em>, scan kode QRIS sesuai nominal transaksi, lalu klik <em>Saya Sudah Bayar</em> agar saldo masuk.
+        </div>
+      </div>
+    </div>
+
+    <div id="section-admin" style="display: none;">
+      <div class="card">
+        <h2>Panel Admin: Tambah Stok Nomor</h2>
+        <select id="stockService">
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Telegram">Telegram</option>
+          <option value="Instagram">Instagram</option>
+        </select>
+        <select id="stockServer">
+          <option value="Server Reguler">Server Reguler</option>
+          <option value="Server Standar">Server Standar</option>
+        </select>
+        <select id="stockCountry">
+          <option value="Indonesia">Indonesia</option>
+          <option value="Malaysia">Malaysia</option>
+          <option value="USA">USA</option>
+        </select>
+        <input id="stockPhone" type="text" placeholder="Nomor (contoh: 628199887766)" />
+        <input id="stockPrice" type="number" placeholder="Harga (contoh: 15000)" />
+        <button class="btn-green" onclick="addStock()">Tambah ke Stok</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="qrisModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 440px; text-align: center;">
+      <h3>Pembayaran QRIS</h3>
+      <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 6px;">Scan kode QRIS di bawah ini sesuai nominal transaksi:</p>
+      <div id="modalUniqueAmount" style="font-size: 24px; font-weight: bold; color: #4ade80; margin-bottom: 10px;">Rp 0</div>
+      <img src="/static/qris.png" alt="QRIS Top Up" style="max-width: 220px; width: 100%; border-radius: 10px; margin: 0 auto 10px; display: block;" />
+      <small id="modalQrisStatus" style="display: block; color: #94a3b8; margin-bottom: 8px;"></small>
+      <div style="font-size: 13px; color: #fbbf24; margin-bottom: 12px;">
+        Kode berlaku dalam: <strong id="qrisTimerText">15:00</strong>
+      </div>
+
+      <button class="btn-green" style="width: 100%; margin-bottom: 6px;" onclick="confirmActiveTopup()">Saya Sudah Bayar</button>
+      <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
+        <button type="button" class="btn-gray" onclick="downloadQris()">Simpan Kode QR</button>
+        <button type="button" class="btn-gray" onclick="hideQrisModal()">Tutup</button>
+        <button type="button" class="btn-red" onclick="cancelActiveTopup()">Batalkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tutorialModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 style="margin: 0;">Tutorial &amp; Informasi Layanan</h3>
+        <button type="button" class="btn-gray" style="padding: 4px 10px; margin: 0;" onclick="closeTutorialModal()">X</button>
+      </div>
+
+      <div class="toolbar">
+        <button id="btnInfoSteps" type="button" class="btn-green" onclick="switchInfoTab('steps')">Cara Order (6 Langkah)</button>
+        <button id="btnInfoTerms" type="button" class="btn-gray" onclick="switchInfoTab('terms')">Syarat &amp; Ketentuan</button>
+      </div>
+
+      <div id="infoStepsContent" class="faq-box">
+        <p><strong>1. Pilih Layanan:</strong> Pilih WhatsApp atau layanan lain yang tersedia.</p>
+        <p><strong>2. Pilih Negara &amp; Server:</strong> Sesuaikan negara dan server dengan stok aktif.</p>
+        <p><strong>3. Top Up &amp; Lakukan Pembelian:</strong> Pastikan saldo mencukupi lalu klik pesan nomor.</p>
+        <p><strong>4. Masukkan Nomor ke Aplikasi Tujuan:</strong> Gunakan nomor pada WhatsApp dan minta kode OTP.</p>
+        <p><strong>5. Ambil &amp; Salin Kode OTP:</strong> Cek Riwayat Order lalu salin kode OTP yang dikirim.</p>
+        <p style="margin-bottom: 0;"><strong>6. Selesai:</strong> Verifikasi akun kamu menggunakan kode OTP tersebut.</p>
+      </div>
+
+      <div id="infoTermsContent" class="faq-box" style="display: none;">
+        <p><strong>Ketentuan Layanan:</strong></p>
+        <p>• Gunakan nomor verifikasi secara wajar dan sesuai aturan aplikasi tujuan.</p>
+        <p>• Nominal top-up QRIS harus sesuai dengan nominal transaksi yang ditampilkan.</p>
+        <p style="margin-bottom: 0;">• Jangan bagikan kode OTP kepada pihak lain.</p>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <label style="font-size: 13px; color: #cbd5e1;">
+          <input id="modalAgreeCheck" type="checkbox" style="width: auto; margin-right: 6px;" />
+          Saya telah membaca dan memahami panduan serta Syarat &amp; Ketentuan.
+        </label>
+      </div>
+
+      <button type="button" class="btn-green" style="width: 100%; margin-top: 10px;" onclick="closeTutorialModal()">Selesai</button>
+    </div>
+  </div>
+
+  <script>
+    let allStock = [];
+    let allOrders = [];
+    let allTopups = [];
+    let selectedApp = "ALL";
+    let selectedNominal = 20000;
+    let pendingItem = null;
+    let activeTopup = null;
+    let qrisSecondsLeft = 900;
+    let qrisInterval = null;
+    let promoSecondsLeft = 5 * 3600 + 58 * 60 + 46;
+
+    function formatRp(num) {
+      return "Rp " + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function setMsg(text) {
+      document.getElementById("statusMsg").textContent = text || "";
+    }
+
+    function switchTab(tab) {
+      ["akun", "topup", "beli", "riwayat", "bantuan", "admin"].forEach((name) => {
+        document.getElementById(`section-${name}`).style.display = name === tab ? "block" : "none";
+        document.getElementById(`tabBtn-${name}`).classList.toggle("active", name === tab);
+      });
+    }
+
+    function setAuthMode(mode) {
+      const isReg = mode === "register";
+      document.getElementById("registerForm").style.display = isReg ? "block" : "none";
+      document.getElementById("loginForm").style.display = isReg ? "none" : "block";
+      document.getElementById("authModeRegister").className = isReg ? "btn-green" : "btn-gray";
+      document.getElementById("authModeLogin").className = isReg ? "btn-gray" : "btn-green";
+    }
+
+    async function registerAccount() {
+      const full_name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPass").value;
+      const confirm_password = document.getElementById("regPassConfirm").value;
+      const agreed = document.getElementById("regAgree").checked;
+
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ full_name, email, password, confirm_password, agreed }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg(data.error || "Pendaftaran gagal.");
+        return;
+      }
+      document.getElementById("regName").value = "";
+      document.getElementById("regEmail").value = "";
+      document.getElementById("regPass").value = "";
+      document.getElementById("regPassConfirm").value = "";
+      setMsg(data.message);
+      await loadState();
+      switchTab("topup");
+    }
+
+    async function loginAccount() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPass").value;
+
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg(data.error || "Login gagal.");
+        return;
+      }
+      document.getElementById("loginPass").value = "";
+      setMsg(data.message);
+      await loadState();
+      switchTab("topup");
+    }
+
+    async function logoutAccount() {
+      const res = await fetch("/api/auth/logout", { method: "POST" });
+      const data = await res.json();
+      setMsg(data.message || "Keluar akun berhasil.");
+      await loadState();
+    }
+
+    function openTutorialModal(tab = "steps") {
+      switchInfoTab(tab);
+      document.getElementById("tutorialModal").style.display = "flex";
+    }
+
+    function closeTutorialModal() {
+      document.getElementById("tutorialModal").style.display = "none";
+    }
+
+    function switchInfoTab(tab) {
+      const isSteps = tab === "steps";
+      document.getElementById("infoStepsContent").style.display = isSteps ? "block" : "none";
+      document.getElementById("infoTermsContent").style.display = isSteps ? "none" : "block";
+      document.getElementById("btnInfoSteps").className = isSteps ? "btn-green" : "btn-gray";
+      document.getElementById("btnInfoTerms").className = isSteps ? "btn-gray" : "btn-green";
+    }
+
+    function pickNominal(amount, el) {
+      selectedNominal = amount;
+      document.getElementById("customNominal").value = "";
+      document.querySelectorAll("#nominalGrid .nominal-btn").forEach((btn) => btn.classList.remove("selected"));
+      if (el) el.classList.add("selected");
+      document.getElementById("topupSummaryTotal").textContent = formatRp(selectedNominal);
+    }
+
+    function onCustomNominal() {
+      const val = Number(document.getElementById("customNominal").value || 0);
+      document.querySelectorAll("#nominalGrid .nominal-btn").forEach((btn) => btn.classList.remove("selected"));
+      selectedNominal = val;
+      document.getElementById("topupSummaryTotal").textContent = formatRp(val > 0 ? val : 0);
+    }
+
+    function startCountdownTimer(seconds) {
+      clearInterval(qrisInterval);
+      qrisSecondsLeft = seconds;
+      updateTimerLabel();
+      qrisInterval = setInterval(() => {
+        qrisSecondsLeft -= 1;
+        if (qrisSecondsLeft <= 0) {
+          clearInterval(qrisInterval);
+          qrisSecondsLeft = 0;
+          updateTimerLabel();
+          setMsg("Waktu pembayaran QRIS telah habis. Silakan buat transaksi baru.");
+          return;
+        }
+        updateTimerLabel();
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      const m = String(Math.floor(qrisSecondsLeft / 60)).padStart(2, "0");
+      const s = String(qrisSecondsLeft % 60).padStart(2, "0");
+      document.getElementById("qrisTimerText").textContent = `${m}:${s}`;
+    }
+
+    function showQrisModal(topupObj) {
+      activeTopup = topupObj;
+      document.getElementById("modalUniqueAmount").textContent = formatRp(topupObj.unique_amount);
+      document.getElementById("qrisModal").style.display = "flex";
+      startCountdownTimer(900);
+    }
+
+    function hideQrisModal() {
+      document.getElementById("qrisModal").style.display = "none";
+      renderPendingBar();
+    }
+
+    function reopenQrisModal() {
+      if (!activeTopup) return;
+      showQrisModal(activeTopup);
+    }
+
+    function downloadQris() {
+      const a = document.createElement("a");
+      a.href = "/static/qris.png";
+      a.download = "qris-pembayaran.png";
+      a.click();
+    }
+
+    function renderPendingBar() {
+      const bar = document.getElementById("pendingQrisBar");
+      const pending = allTopups.find((t) => t.status === "PENDING");
+      if (pending) {
+        activeTopup = pending;
+        document.getElementById("pendingQrisText").textContent =
+          `Top Up #${pending.id} · Nominal ${formatRp(pending.unique_amount)}`;
+        bar.style.display = "flex";
+      } else {
+        activeTopup = null;
+        bar.style.display = "none";
+      }
+    }
+
+    async function startTopupQris() {
+      const customVal = Number(document.getElementById("customNominal").value || 0);
+      const amount = customVal > 0 ? customVal : selectedNominal;
+      const res = await fetch("/api/topup/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount, method: "QRIS" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg(data.error || "Gagal membuat transaksi top-up.");
+        return;
+      }
+      setMsg(data.message);
+      await loadState();
+      showQrisModal(data.topup);
+    }
+
+    async function confirmActiveTopup(targetId = null) {
+      const id = targetId || (activeTopup && activeTopup.id);
+      if (!id) return;
+      const res = await fetch(`/api/topup/${id}/confirm`, { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg(data.error || "Konfirmasi top-up gagal.");
+        return;
+      }
+      clearInterval(qrisInterval);
+      hideQrisModal();
+      setMsg(data.message);
+      await loadState();
+    }
+
+    async function cancelActiveTopup(targetId = null) {
+      const id = targetId || (activeTopup && activeTopup.id);
+      if (!id) return;
+      const res = await fetch(`/api/topup/${id}/cancel`, { method: "POST" });
+      const data = await res.json();
+      clearInterval(qrisInterval);
+      hideQrisModal();
+      setMsg(data.message || "Pembayaran dibatalkan.");
+      await loadState();
+    }
+
+    function renderTopups(topups) {
+      const tbody = document.getElementById("topupsBody");
+      tbody.innerHTML = "";
+      if (!topups || topups.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6">Belum ada riwayat top-up.</td></tr>';
+        return;
+      }
+      topups.forEach((t) => {
+        let badge = '<span class="badge-pending">Pending</span>';
+        let aksi = `<button class="btn-green" onclick="showQrisModal(${JSON.stringify(t).replace(/"/g, "&quot;")})">Lanjutkan</button> <button class="btn-red" onclick="cancelActiveTopup(${t.id})">Batalkan</button>`;
+        if (t.status === "SUCCESS") {
+          badge = '<span class="badge-done">Berhasil</span>';
+          aksi = "Selesai";
+        } else if (t.status === "CANCELLED") {
+          badge = '<span class="badge-cancel">Dibatalkan</span>';
+          aksi = "-";
+        }
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>#${t.id}</td>
+          <td>${formatRp(t.amount)}</td>
+          <td><strong>${formatRp(t.unique_amount)}</strong></td>
+          <td>+${formatRp(t.bonus_amount)}</td>
+          <td>${badge}</td>
+          <td>${aksi}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    function showFaq(topic) {
+      const box = document.getElementById("faqAnswer");
+      if (topic === "topup") {
+        box.innerHTML = "<strong>Cara Top Up QRIS:</strong> Pilih nominal top-up, klik <em>Lanjutkan Pembayaran QRIS</em>, scan kode QRIS sesuai nominal transaksi, lalu klik <em>Saya Sudah Bayar</em>.";
+      } else if (topic === "stok") {
+        box.innerHTML = "<strong>Stok Kosong:</strong> Jika nomor pada negara atau server tertentu habis, ubah filter negara/server atau klik <em>Refresh Stok</em>.";
+      } else {
+        box.innerHTML = "<strong>OTP Belum Masuk:</strong> Setelah membeli nomor, buka tab <em>Riwayat Order</em> lalu klik <em>Kirim OTP</em> dan salin kodenya.";
+      }
+    }
+
+    function openCheckout(stockItem) {
+      pendingItem = stockItem;
+      document.getElementById("payService").textContent = stockItem.service;
+      document.getElementById("payServer").textContent = stockItem.server_name || "Server Reguler";
+      document.getElementById("payCountry").textContent = stockItem.country;
+      document.getElementById("payPhone").textContent = stockItem.phone_number;
+      document.getElementById("payPrice").textContent = formatRp(stockItem.price);
+      document.getElementById("payerNote").value = "";
+
+      const box = document.getElementById("checkoutBox");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeCheckout() {
+      pendingItem = null;
+      document.getElementById("checkoutBox").style.display = "none";
+    }
+
+    async function checkQrisFile() {
+      const res = await fetch("/api/qris");
+      const data = await res.json();
+      document.getElementById("modalQrisStatus").textContent = data.file_exists
+        ? "QRIS aktif (static/qris.png)."
+        : "Peringatan: file static/qris.png belum ditemukan.";
+    }
+
+    function applyFilter() {
+      const country = document.getElementById("filterCountry").value;
+      const server = document.getElementById("filterServer").value;
+      const keyword = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+
+      const filtered = allStock.filter((item) => {
+        const matchApp = selectedApp === "ALL" || item.service === selectedApp;
+        const matchCountry = country === "ALL" || item.country === country;
+        const matchServer = server === "ALL" || (item.server_name || "Server Reguler") === server;
+        const matchSearch =
+          !keyword ||
+          item.phone_number.toLowerCase().includes(keyword) ||
+          item.service.toLowerCase().includes(keyword) ||
+          item.country.toLowerCase().includes(keyword);
+        return matchApp && matchCountry && matchServer && matchSearch;
+      });
+
+      document.getElementById("emptyStockAlert").style.display =
+        filtered.length === 0 ? "block" : "none";
+      renderStock(filtered);
+    }
+
+    function renderStock(stock) {
+      const tbody = document.getElementById("stockBody");
+      tbody.innerHTML = "";
+      if (!stock || stock.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7">Stok nomor tidak tersedia untuk filter ini.</td></tr>';
+        return;
+      }
+      stock.forEach((item) => {
+        const tr = document.createElement("tr");
+        const safeItem = JSON.stringify(item).replace(/"/g, "&quot;");
+        tr.innerHTML = `
+          <td>#${item.id}</td>
+          <td><span class="badge-wa">${item.service}</span></td>
+          <td><span class="badge-server">${item.server_name || "Server Reguler"}</span></td>
+          <td>${item.country}</td>
+          <td><strong>${item.phone_number}</strong></td>
+          <td>${formatRp(item.price)}</td>
+          <td>
+            <button class="btn-green" onclick="openCheckout(${safeItem})">Pilih Nomor</button>
+            <button class="btn-red" onclick="deleteStock(${item.id})">Hapus</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function copyOtp(code) {
+      navigator.clipboard.writeText(code);
+      setMsg(`Kode OTP ${code} berhasil disalin!`);
+    }
+
+    function renderOrders(orders) {
+      const tbody = document.getElementById("ordersBody");
+      const statusFilter = document.getElementById("filterOrderStatus").value;
+      const list = (orders || []).filter(
+        (o) => statusFilter === "ALL" || o.status === statusFilter
+      );
+
+      tbody.innerHTML = "";
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10">Belum ada pesanan pada status ini.</td></tr>';
+        return;
+      }
+      list.forEach((o) => {
+        const isDone = o.status === "TERKIRIM";
+        const statusBadge = isDone
+          ? '<span class="badge-done">OTP Terkirim</span>'
+          : '<span class="badge-pending">Menunggu OTP</span>';
+        const otpDisplay = o.otp_code
+          ? `<strong>${o.otp_code}</strong> <button class="btn-gray" onclick="copyOtp('${o.otp_code}')">Salin</button>`
+          : "Menunggu dikirim";
+        const actionBtn = isDone
+          ? "Selesai"
+          : `<button class="btn-green" onclick="sendOtp(${o.id})">Kirim OTP</button>`;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>#${o.id}</td>
+          <td>${o.service}</td>
+          <td>${o.server_name || "Server Reguler"}</td>
+          <td>${o.country}</td>
+          <td>${o.phone_number}</td>
+          <td>${formatRp(o.price)}</td>
+          <td>${o.payer_note || "-"}</td>
+          <td>${statusBadge}</td>
+          <td>${otpDisplay}</td>
+          <td>${actionBtn}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function loadState() {
+      const res = await fetch("/api/state");
+      const data = await res.json();
+      if (data.user) {
+        document.getElementById("headerUserName").textContent = data.user.full_name;
+        document.getElementById("headerUserEmail").textContent = data.user.email;
+        document.getElementById("headerBalance").textContent = formatRp(data.user.balance);
+      }
+      document.getElementById("logoutBtn").style.display = data.is_logged_in ? "inline-block" : "none";
+      allStock = data.stock || [];
+      allOrders = data.orders || [];
+      allTopups = data.topups || [];
+      applyFilter();
+      renderOrders(allOrders);
+      renderTopups(allTopups);
+      renderPendingBar();
+    }
+
+    async function refreshAll() {
+      await loadState();
+      setMsg("Data stok, akun, dan riwayat telah diperbarui.");
+    }
+
+    async function confirmBuyNumber() {
+      if (!pendingItem) return;
+      const payer_note = document.getElementById("payerNote").value.trim();
+      const res = await fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          stock_id: pendingItem.id,
+          payer_note,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg(data.error || "Pembelian nomor gagal.");
+        return;
+      }
+      closeCheckout();
+      setMsg(data.message);
+      await loadState();
+      switchTab("riwayat");
+    }
+
+    async function addStock() {
+      const service = document.getElementById("stockService").value;
+      const server_name = document.getElementById("stockServer").value;
+      const country = document.getElementById("stockCountry").value;
+      const phone_number = document.getElementById("stockPhone").value.trim();
+      const rawPrice = document.getElementById("stockPrice").value;
+      const payload = { service, server_name, country, phone_number };
+      if (rawPrice !== "") payload.price = Number(rawPrice);
+
+      const res = await fetch("/api/stock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg(data.error || "Gagal menambah stok.");
+        return;
+      }
+      document.getElementById("stockPhone").value = "";
+      document.getElementById("stockPrice").value = "";
+      setMsg("Stok nomor berhasil ditambahkan.");
+      await loadState();
+      switchTab("beli");
+    }
+
+    async function deleteStock(stockId) {
+      const res = await fetch(`/api/stock/${stockId}`, { method: "DELETE" });
+      const data = await res.json();
+      setMsg(data.message);
+      await loadState();
+    }
+
+    async function sendOtp(orderId) {
+      const res = await fetch(`/api/order/${orderId}/otp`, { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg(data.error || "Gagal mengirim OTP.");
+        return;
+      }
+      setMsg(data.message);
+      await loadState();
+    }
+
+    setInterval(() => {
+      if (promoSecondsLeft > 0) {
+        promoSecondsLeft -= 1;
+        const h = String(Math.floor(promoSecondsLeft / 3600)).padStart(2, "0");
+        const m = String(Math.floor((promoSecondsLeft % 3600) / 60)).padStart(2, "0");
+        const s = String(promoSecondsLeft % 60).padStart(2, "0");
+        const el = document.getElementById("promoCountdown");
+        if (el) el.textContent = `${h}:${m}:${s}`;
+      }
+    }, 1000);
+
+    checkQrisFile();
+    loadState();
+  </script>
+</body>
+</html>
